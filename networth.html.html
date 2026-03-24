@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的淨資產 Net Worth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #f8f9fa;
+            color: #2d3748;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1a365d;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .currency-switch {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .currency-btn {
+            padding: 8px 16px;
+            margin: 0 6px;
+            border: none;
+            border-radius: 8px;
+            background: #e2e8f0;
+            cursor: pointer;
+        }
+        .currency-btn.active {
+            background: #2b6cb0;
+            color: white;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .summary {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .net-worth {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2f855a;
+            margin: 15px 0;
+        }
+        .add-btn {
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>我的淨資產追蹤</h1>
+</div>
+
+<div class="currency-switch">
+    <button class="currency-btn active" data-cur="HKD">HKD</button>
+    <button class="currency-btn" data-cur="USD">USD</button>
+    <button class="currency-btn" data-cur="CNY">CNY</button>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h3>資產 Assets</h3>
+        <div id="assets">
+            <div class="input-group"><label>現金</label><input type="number" class="asset" value="0"></div>
+            <div class="input-group"><label>股票基金</label><input type="number" class="asset" value="0"></div>
+            <div class="input-group"><label>物業</label><input type="number" class="asset" value="0"></div>
+        </div>
+        <button class="add-btn" id="addAsset">+ 新增資產</button>
+    </div>
+
+    <div class="card">
+        <h3>負債 Liabilities</h3>
+        <div id="liabilities">
+            <div class="input-group"><label>按揭</label><input type="number" class="liability" value="0"></div>
+            <div class="input-group"><label>信用卡</label><input type="number" class="liability" value="0"></div>
+            <div class="input-group"><label>貸款</label><input type="number" class="liability" value="0"></div>
+        </div>
+        <button class="add-btn" id="addLiability">+ 新增負債</button>
+    </div>
+</div>
+
+<div class="summary">
+    <h2>淨資產 Net Worth</h2>
+    <div class="net-worth" id="total">HKD 0</div>
+</div>
+
+<script>
+    function cal() {
+        let a = 0; document.querySelectorAll('.asset').forEach(i=>a+=parseFloat(i.value)||0);
+        let l = 0; document.querySelectorAll('.liability').forEach(i=>l+=parseFloat(i.value)||0);
+        let n = a - l;
+        let cur = document.querySelector('.active').dataset.cur;
+        document.getElementById('total').innerText = cur + ' ' + n.toFixed(2);
+    }
+    document.querySelectorAll('input').forEach(i=>i.addEventListener('input',cal));
+    document.querySelectorAll('.currency-btn').forEach(b=>{
+        b.addEventListener('click',()=>{
+            document.querySelectorAll('.currency-btn').forEach(x=>x.classList.remove('active'));
+            b.classList.add('active'); cal();
+        })
+    });
+    document.getElementById('addAsset').onclick=()=>{
+        let d = document.createElement('div'); d.className='input-group';
+        d.innerHTML='<label>自定義資產</label><input type="number" class="asset" value="0" oninput="cal()">';
+        document.getElementById('assets').appendChild(d);
+    }
+    document.getElementById('addLiability').onclick=()=>{
+        let d = document.createElement('div'); d.className='input-group';
+        d.innerHTML='<label>自定義負債</label><input type="number" class="liability" value="0" oninput="cal()">';
+        document.getElementById('liabilities').appendChild(d);
+    }
+</script>
+</body>
+</html>
